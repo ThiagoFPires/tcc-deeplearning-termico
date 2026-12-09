@@ -857,7 +857,7 @@ function renderizarResultadosTcc(dados) {
             eff: `${(eff.acuracia * 100).toFixed(2)}%`,
             res: `${(res.acuracia * 100).toFixed(2)}%`,
             delta: `+${d_acc}%`,
-            impacto: 'Maior índice global de acerto no diagnóstico automatizado.'
+            impacto: 'Maior proporção de acertos nas imagens do teste.'
         },
         {
             metrica: 'Sensibilidade (Recall)',
@@ -871,14 +871,14 @@ function renderizarResultadosTcc(dados) {
             eff: `${(eff.especificidade * 100).toFixed(2)}%`,
             res: `${(res.especificidade * 100).toFixed(2)}%`,
             delta: `+${d_spec}%`,
-            impacto: 'Redução de alarmes falsos, evitando sobrecarga psicológica e biópsias.'
+            impacto: 'Menos imagens saudáveis classificadas como alteradas.'
         },
         {
             metrica: 'Precisão',
             eff: `${(eff.precisao * 100).toFixed(2)}%`,
             res: `${(res.precisao * 100).toFixed(2)}%`,
             delta: `+${d_prec}%`,
-            impacto: 'Alta confiabilidade diagnóstica quando o sistema sinaliza patologia.'
+            impacto: 'Maior proporção de acertos entre as predições positivas.'
         },
         {
             metrica: 'F1-Score',
@@ -892,28 +892,28 @@ function renderizarResultadosTcc(dados) {
             eff: `${eff.auc_roc.toFixed(4)}`,
             res: `${res.auc_roc.toFixed(4)}`,
             delta: `+${d_auc}`,
-            impacto: 'Capacidade superior de discriminação em qualquer limiar de corte.'
+            impacto: 'Maior discriminação ao longo dos limiares avaliados.'
         },
         {
             metrica: 'Complexidade de Parâmetros',
             eff: '4,01 Milhões',
             res: '23,51 Milhões',
             delta: '-82,9% (5,8x mais leve)',
-            impacto: 'Prevenção de overfitting em termogramas e menor custo computacional.'
+            impacto: 'Modelo substancialmente menor.'
         },
         {
             metrica: 'Tamanho dos Pesos (.pth)',
             eff: '~15,3 MB',
             res: '~89,7 MB',
             delta: '-74,4 MB',
-            impacto: 'Facilidade para deploy em unidades de saúde e edge devices.'
+            impacto: 'Menor armazenamento.'
         },
         {
             metrica: 'Tempo Médio de Inferência',
-            eff: '~85 ms',
-            res: '~115 ms',
-            delta: '26% mais rápida',
-            impacto: 'Interatividade em tempo real na estação médica PACS.'
+            eff: '11,90 ms',
+            res: '8,64 ms',
+            delta: 'EfficientNet-B0 3,26 ms mais lenta',
+            impacto: 'Benchmark FP16, lote de uma imagem, RTX 5060.'
         }
     ];
 
@@ -1042,15 +1042,15 @@ btnCopyTableMd.addEventListener('click', () => {
 
 | Métrica Clínica / Computacional | EfficientNet-B0 *(Modelo Proposto)* | ResNet-50 *(Baseline Comparativo)* | Diferença Absoluta | Impacto Clínico / Engenharia |
 | :--- | :---: | :---: | :---: | :--- |
-| **Acurácia Global** | **${(eff.acuracia*100).toFixed(2)}%** | ${(res.acuracia*100).toFixed(2)}% | **+${d_acc}%** | Maior taxa global de diagnósticos corretos. |
+| **Acurácia Global** | **${(eff.acuracia*100).toFixed(2)}%** | ${(res.acuracia*100).toFixed(2)}% | **+${d_acc}%** | Maior proporção de acertos nas imagens do teste. |
 | **Sensibilidade (Recall)** | **${(eff.sensibilidade*100).toFixed(2)}%** | ${(res.sensibilidade*100).toFixed(2)}% | **+${d_sens}%** | Menor probabilidade de falsos negativos (vital na triagem). |
-| **Especificidade** | **${(eff.especificidade*100).toFixed(2)}%** | ${(res.especificidade*100).toFixed(2)}% | **+${d_spec}%** | Redução de alarmes falsos e biópsias desnecessárias. |
-| **Precisão** | **${(eff.precisao*100).toFixed(2)}%** | ${(res.precisao*100).toFixed(2)}% | **+${d_prec}%** | Alta confiabilidade quando a IA aponta alteração. |
+| **Especificidade** | **${(eff.especificidade*100).toFixed(2)}%** | ${(res.especificidade*100).toFixed(2)}% | **+${d_spec}%** | Menos imagens saudáveis classificadas como alteradas. |
+| **Precisão** | **${(eff.precisao*100).toFixed(2)}%** | ${(res.precisao*100).toFixed(2)}% | **+${d_prec}%** | Maior proporção de acertos entre as predições positivas. |
 | **F1-Score** | **${eff.f1_score.toFixed(4)}** | ${res.f1_score.toFixed(4)} | **+${d_f1}** | Harmonia superior entre sensibilidade e precisão. |
-| **AUC-ROC** | **${eff.auc_roc.toFixed(4)}** | ${res.auc_roc.toFixed(4)} | **+${d_auc}** | Discriminação probabilística excelente em qualquer limiar. |
-| **Parâmetros Totais** | **4,01 Milhões** | 23,51 Milhões | **5,8x menor** | Rede muito mais leve contra overfitting. |
-| **Tamanho dos Pesos** | **~15,3 MB** | ~89,7 MB | **-82,9%** | Facilidade de embarque em servidores locais e hospitais. |
-| **Tempo Médio de Inferência** | **~85 ms** | ~115 ms | **26% mais rápida** | Resposta interativa instantânea para o corpo clínico. |`;
+| **AUC-ROC** | **${eff.auc_roc.toFixed(4)}** | ${res.auc_roc.toFixed(4)} | **+${d_auc}** | Maior discriminação ao longo dos limiares avaliados. |
+| **Parâmetros Totais** | **4,01 Milhões** | 23,51 Milhões | **5,8x menor** | Modelo substancialmente menor. |
+| **Tamanho dos Pesos** | **~15,3 MB** | ~89,7 MB | **-82,9%** | Menor armazenamento. |
+| **Tempo Médio de Inferência** | **11,90 ms** | 8,64 ms | **EfficientNet-B0 3,26 ms mais lenta** | Benchmark FP16, lote de uma imagem, RTX 5060. |`;
 
     navigator.clipboard.writeText(md).then(() => {
         const textoOriginal = btnCopyTableMd.textContent;

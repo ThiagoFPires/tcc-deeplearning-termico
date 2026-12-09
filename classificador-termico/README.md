@@ -1,7 +1,7 @@
 # ThermoScan AI: Classificação e Explicabilidade em Termografia Mamária com Deep Learning
 
 > **Trabalho de Conclusão de Curso (TCC)**  
-> Diagnóstico Assistido por Computador (CADe) para Detecção de Patologias em Termogramas Mamários via Redes Neurais Convolucionais e Grad-CAM.
+> Apoio computacional à classificação de padrões térmicos em termogramas mamários com redes neurais convolucionais e Grad-CAM.
 
 ---
 
@@ -13,18 +13,22 @@ Utilizando **Transfer Learning**, comparamos a arquitetura moderna e eficiente *
 
 ---
 
-## 📊 Resultados Científicos no Conjunto de Teste (Dados Inéditos / 24 Pacientes)
+## 📊 Resultados no conjunto de teste independente (24 pacientes)
 
-| Métrica Clínica / Computacional | EfficientNet-B0 *(Modelo Principal)* | ResNet-50 *(Modelo Comparativo)* | Vantagem para o TCC |
+| Métrica de classificação / computacional | EfficientNet-B0 | ResNet-50 | Diferença |
 | :--- | :---: | :---: | :---: |
-| **Acurácia Geral** | **93,54%** | 90,62% | **+2,92%** para EfficientNet |
-| **Sensibilidade (Recall)** | **95,00%** | 92,86% | **+2,14%** (Menos falsos negativos) |
-| **Especificidade** | **91,50%** | 87,50% | **+4,00%** (Menos alarmes falsos) |
-| **Precisão** | **93,99%** | 91,23% | **+2,76%** |
-| **F1-Score** | **0,9449** | 0,9204 | **+0,0245** |
-| **AUC-ROC** | **0,9865** | 0,9555 | **+0,0310** (Curva ROC superior) |
-| **Parâmetros Totais** | **4,01 Milhões** | 23,51 Milhões | **5,8x mais leve** |
-| **Tamanho dos Pesos** | **~15,3 MB** | ~89,7 MB | **Ideal para deploy** |
+| **Acurácia** | **93,54%** | 90,62% | **+2,92 p.p.** |
+| **Sensibilidade** | **95,00%** | 92,86% | **+2,14 p.p.** |
+| **Especificidade** | **91,50%** | 87,50% | **+4,00 p.p.** |
+| **Precisão** | **93,99%** | 91,23% | **+2,76 p.p.** |
+| **F1-Score** | **0,9449** | 0,9204 | **+0,0246** |
+| **AUC-ROC** | **0,9865** | 0,9555 | **+0,0310** |
+| **Parâmetros** | **4,01 milhões** | 23,51 milhões | **Redução de 82,94%** |
+| **Tamanho dos pesos** | **15,3 MB** | 89,7 MB | **Redução de 74,4 MB** |
+
+| **Latência média de inferência** | **11,90 ms** | **8,64 ms** | EfficientNet-B0 3,26 ms mais lenta no benchmark |
+
+A validação cruzada oficial foi restrita aos 125 pacientes de desenvolvimento, sem os 24 pacientes do teste, e obteve acurácia média de **96,92% ± 2,08 p.p.** em nível de imagem. Consulte `treinamento/relatorios_correcao_banca/` para o protocolo e os resultados sanitizados.
 
 ---
 
@@ -46,7 +50,10 @@ classificador-termico/
 │   ├── dividir_dados.py            # Gerador da divisão de dados
 │   ├── dataset.py                  # PyTorch Dataset + Data Augmentation Térmico
 │   ├── modelos.py                  # Fábrica das redes neurais
-│   ├── metricas.py                 # Métricas diagnósticas e matriz de confusão
+│   ├── metricas.py                 # Métricas de classificação e matriz de confusão
+│   ├── validacao_cruzada_sem_teste.py # Validação cruzada oficial sem pacientes do teste
+│   ├── benchmark_latencia.py       # Benchmark controlado de latência
+│   ├── relatorios_correcao_banca/  # Resultados sanitizados da revisão da banca
 │   ├── treinar.py                  # Pipeline de treino com AMP CUDA na RTX 5060
 │   ├── gradcam.py                  # Módulo de explicabilidade visual Grad-CAM
 │   ├── avaliar_comparativo.py      # Gerador de gráficos em 300 DPI para a monografia
@@ -90,4 +97,4 @@ python -m http.server 3000 --directory interface
 * **GPU**: NVIDIA GeForce RTX 5060 (Arquitetura Blackwell)
 * **CUDA**: 12.8
 * **Precisão Mista (AMP)**: FP16 / Tensor Cores
-* **Tempo de Inferência Médio**: ~80 a 120 ms por exame (incluindo geração do mapa Grad-CAM).
+* **Latência média de inferência isolada**: 11,90 ms para EfficientNet-B0 e 8,64 ms para ResNet-50, em benchmark FP16 com lote de uma imagem. O tempo total da aplicação inclui pré-processamento, Grad-CAM e codificação da imagem.

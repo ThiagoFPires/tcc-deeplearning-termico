@@ -295,15 +295,15 @@ def gerar_tabela1_markdown_e_latex(metricas_eff, metricas_res, relatorios_dir):
 
 | Métrica Clínica / Computacional | EfficientNet-B0 *(Modelo Proposto)* | ResNet-50 *(Baseline Comparativo)* | Diferença Absoluta | Impacto Clínico / Engenharia |
 | :--- | :---: | :---: | :---: | :--- |
-| **Acurácia Global** | **{metricas_eff['acuracia']*100:.2f}%** | {metricas_res['acuracia']*100:.2f}% | **+{d_acc:.2f}%** | Maior taxa global de diagnósticos corretos. |
+| **Acurácia Global** | **{metricas_eff['acuracia']*100:.2f}%** | {metricas_res['acuracia']*100:.2f}% | **+{d_acc:.2f}%** | Maior proporção de acertos nas imagens do teste. |
 | **Sensibilidade (Recall)** | **{metricas_eff['sensibilidade']*100:.2f}%** | {metricas_res['sensibilidade']*100:.2f}% | **+{d_sens:.2f}%** | Menor probabilidade de falsos negativos (vital na triagem). |
-| **Especificidade** | **{metricas_eff['especificidade']*100:.2f}%** | {metricas_res['especificidade']*100:.2f}% | **+{d_spec:.2f}%** | Redução significativa de alarmes falsos e biópsias desnecessárias. |
-| **Precisão** | **{metricas_eff['precisao']*100:.2f}%** | {metricas_res['precisao']*100:.2f}% | **+{d_prec:.2f}%** | Alta confiabilidade quando a IA aponta alteração. |
+| **Especificidade** | **{metricas_eff['especificidade']*100:.2f}%** | {metricas_res['especificidade']*100:.2f}% | **+{d_spec:.2f}%** | Menos imagens saudáveis classificadas como alteradas. |
+| **Precisão** | **{metricas_eff['precisao']*100:.2f}%** | {metricas_res['precisao']*100:.2f}% | **+{d_prec:.2f}%** | Maior proporção de acertos entre as predições positivas. |
 | **F1-Score** | **{metricas_eff['f1_score']:.4f}** | {metricas_res['f1_score']:.4f} | **+{d_f1:.4f}** | Harmonia superior entre sensibilidade e precisão. |
-| **AUC-ROC** | **{metricas_eff['auc_roc']:.4f}** | {metricas_res['auc_roc']:.4f} | **+{d_auc:.4f}** | Discriminação probabilística excelente em qualquer limiar. |
-| **Parâmetros Totais** | **4,01 Milhões** | 23,51 Milhões | **5,8x menor** | Rede muito mais leve contra overfitting. |
-| **Tamanho dos Pesos** | **~15,3 MB** | ~89,7 MB | **-82,9%** | Facilidade de embarque em servidores locais e hospitais. |
-| **Tempo Médio de Inferência** | **~85 ms** | ~115 ms | **26% mais rápida** | Resposta interativa instantânea para o corpo clínico. |
+| **AUC-ROC** | **{metricas_eff['auc_roc']:.4f}** | {metricas_res['auc_roc']:.4f} | **+{d_auc:.4f}** | Maior discriminação ao longo dos limiares avaliados. |
+| **Parâmetros Totais** | **4,01 Milhões** | 23,51 Milhões | **5,8x menor** | Modelo substancialmente menor. |
+| **Tamanho dos Pesos** | **~15,3 MB** | ~89,7 MB | **-82,9%** | Menor armazenamento. |
+| **Tempo Médio de Inferência** | **11,90 ms** | 8,64 ms | **EfficientNet-B0 3,26 ms mais lenta** | Benchmark FP16, lote de uma imagem, RTX 5060. |
 """
 
     caminho_md = os.path.join(relatorios_dir, 'tabela1_metricas.md')
@@ -361,15 +361,15 @@ def gerar_tabela1_imagem_abnt(metricas_eff, metricas_res, caminho_saida):
     ]
 
     table_data = [
-        ['Acurácia Global', f"{metricas_eff['acuracia']*100:.2f}%", f"{metricas_res['acuracia']*100:.2f}%", f"+{d_acc:.2f}%", 'Maior índice global de acerto no diagnóstico automatizado.'],
+        ['Acurácia Global', f"{metricas_eff['acuracia']*100:.2f}%", f"{metricas_res['acuracia']*100:.2f}%", f"+{d_acc:.2f}%", 'Maior proporção de acertos nas imagens do teste.'],
         ['Sensibilidade (Recall)', f"{metricas_eff['sensibilidade']*100:.2f}%", f"{metricas_res['sensibilidade']*100:.2f}%", f"+{d_sens:.2f}%", 'Minimização drástica de falsos negativos (vital para triagem do câncer).'],
-        ['Especificidade', f"{metricas_eff['especificidade']*100:.2f}%", f"{metricas_res['especificidade']*100:.2f}%", f"+{d_spec:.2f}%", 'Redução de alarmes falsos, evitando sobrecarga psicológica e biópsias.'],
-        ['Precisão', f"{metricas_eff['precisao']*100:.2f}%", f"{metricas_res['precisao']*100:.2f}%", f"+{d_prec:.2f}%", 'Alta confiabilidade diagnóstica quando o sistema sinaliza patologia.'],
+        ['Especificidade', f"{metricas_eff['especificidade']*100:.2f}%", f"{metricas_res['especificidade']*100:.2f}%", f"+{d_spec:.2f}%", 'Menos imagens saudáveis classificadas como alteradas.'],
+        ['Precisão', f"{metricas_eff['precisao']*100:.2f}%", f"{metricas_res['precisao']*100:.2f}%", f"+{d_prec:.2f}%", 'Maior proporção de acertos entre as predições positivas.'],
         ['F1-Score', f"{metricas_eff['f1_score']:.4f}", f"{metricas_res['f1_score']:.4f}", f"+{d_f1:.4f}", 'Equilíbrio harmônico ótimo entre sensibilidade e precisão.'],
-        ['AUC-ROC', f"{metricas_eff['auc_roc']:.4f}", f"{metricas_res['auc_roc']:.4f}", f"+{d_auc:.4f}", 'Capacidade superior de discriminação em qualquer limiar de corte.'],
-        ['Complexidade de Parâmetros', '4,01 Milhões', '23,51 Milhões', '-82,9% (5,8x mais leve)', 'Prevenção de overfitting em termogramas e menor custo computacional.'],
-        ['Tamanho dos Pesos (.pth)', '~15,3 MB', '~89,7 MB', '-74,4 MB', 'Facilidade para deploy em unidades de saúde e edge devices.'],
-        ['Tempo Médio de Inferência', '~85 ms', '~115 ms', '26% mais rápida', 'Interatividade em tempo real na estação médica PACS.']
+        ['AUC-ROC', f"{metricas_eff['auc_roc']:.4f}", f"{metricas_res['auc_roc']:.4f}", f"+{d_auc:.4f}", 'Maior discriminação ao longo dos limiares avaliados.'],
+        ['Complexidade de Parâmetros', '4,01 Milhões', '23,51 Milhões', '-82,9% (5,8x mais leve)', 'Modelo substancialmente menor.'],
+        ['Tamanho dos Pesos (.pth)', '~15,3 MB', '~89,7 MB', '-74,4 MB', 'Menor armazenamento.'],
+        ['Tempo Médio de Inferência', '11,90 ms', '8,64 ms', 'EfficientNet-B0 3,26 ms mais lenta', 'Benchmark FP16, lote de uma imagem, RTX 5060.']
     ]
 
     fig = plt.figure(figsize=(15.8, 5.2), dpi=300)

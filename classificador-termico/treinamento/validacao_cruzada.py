@@ -1,3 +1,11 @@
+"""Versão anterior da validação cruzada, mantida apenas como histórico.
+
+ATENÇÃO: este script carrega todos os pacientes da pasta dataset e, portanto,
+não corresponde ao protocolo oficial revisado do TCC. Para reproduzir os
+resultados corrigidos, use validacao_cruzada_sem_teste.py, que exclui os
+pacientes do teste independente de todas as dobras.
+"""
+
 # pyre-ignore-all-errors
 import os
 import sys

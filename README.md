@@ -1,4 +1,4 @@
-# DeepVision CADe — Classificação e Explicabilidade em Termografia Mamária com Deep Learning
+# DeepVision CADe: Classificação e Explicabilidade em Termografia Mamária com Deep Learning
 
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.6.0-EE4C2C.svg?style=flat&logo=pytorch)](https://pytorch.org/)
 [![CUDA](https://img.shields.io/badge/CUDA-12.8%20(RTX%205060)-76B900.svg?style=flat&logo=nvidia)](https://developer.nvidia.com/cuda-zone)
@@ -8,7 +8,7 @@
 
 > **Trabalho de Conclusão de Curso (TCC)**  
 > **Autor:** Thiago Freitas Pires (`contato.thiagofreitasp@gmail.com`)  
-> **DeepVision CADe**: Sistema Computacional de Detecção Assistida por Computador (CADe) em Termografia Mamária utilizando **EfficientNet-B0**, **ResNet-50**, **Grad-CAM**, **Validação Cruzada 5-Fold** e **Docker**.
+> **DeepVision CADe**: Sistema computacional de apoio à análise de padrões térmicos em termografia mamária utilizando **EfficientNet-B0**, **ResNet-50**, **Grad-CAM**, **Validação Cruzada 5-Fold** e **Docker**.
 
 
 ---
@@ -19,8 +19,8 @@ Este projeto desenvolve uma solução completa e ponta-a-ponta para a análise e
 
 O pipeline conta com:
 1. **Modelagem Deep Learning**: Comparativo entre a arquitetura moderna **EfficientNet-B0** e a clássica **ResNet-50** com *Transfer Learning*.
-2. **Validação Estatística Rigorosa**: Divisão estratificada a nível de paciente (*patient-level split*) e **Validação Cruzada 5-Fold** para eliminação de vazamento de dados (*data leakage*).
-3. **Explicabilidade Visual (Grad-CAM)**: Mapeamento de atenção em mapa de calor para auditoria médica de focos de hipertermia e assimetria vascular.
+2. **Validação por paciente**: divisão estratificada em nível de paciente e **validação cruzada em cinco dobras restrita aos 125 pacientes de desenvolvimento**, sem participação dos 24 pacientes do teste.
+3. **Explicabilidade visual (Grad-CAM)**: inspeção qualitativa das regiões que influenciaram a classe predita, sem comprovação de correção clínica ou localização de lesão.
 4. **Segmentação Automática de ROI**: Algoritmo de visão computacional para isolar a região torácica/mamária e remover ruídos de fundo.
 5. **Auditoria e Persistência**: Banco de dados **SQLite** para histórico clínico de exames processados.
 6. **Deploy Multiplataforma**: Execução nativa acelerada por GPU (NVIDIA RTX 5060) e containerização completa com **Docker**.
@@ -29,32 +29,41 @@ O pipeline conta com:
 
 ## 📊 Resultados Científicos
 
-### 1. Teste Cego com Pacientes Inéditos (Split 70/15/15)
+### 1. Teste independente com pacientes não usados no desenvolvimento
 
-| Métrica Diagnóstica / Computacional | EfficientNet-B0 *(Proposto)* | ResNet-50 *(Baseline)* | Vantagem para o TCC |
+| Métrica de classificação / computacional | EfficientNet-B0 | ResNet-50 | Diferença |
 | :--- | :---: | :---: | :---: |
-| **Acurácia Geral** | **93,54%** | 90,62% | **+2,92%** |
-| **Sensibilidade (Recall)** | **95,00%** | 92,86% | **+2,14%** (Menos falsos negativos) |
-| **Especificidade** | **91,50%** | 87,50% | **+4,00%** (Menos alarmes falsos) |
-| **Precisão** | **93,99%** | 91,23% | **+2,76%** |
-| **F1-Score** | **0,9449** | 0,9204 | **+0,0245** |
+| **Acurácia** | **93,54%** | 90,62% | **+2,92 p.p.** |
+| **Sensibilidade** | **95,00%** | 92,86% | **+2,14 p.p.** |
+| **Especificidade** | **91,50%** | 87,50% | **+4,00 p.p.** |
+| **Precisão** | **93,99%** | 91,23% | **+2,76 p.p.** |
+| **F1-Score** | **0,9449** | 0,9204 | **+0,0246** |
 | **AUC-ROC** | **0,9865** | 0,9555 | **+0,0310** |
-| **Total de Parâmetros** | **4,01 Milhões** | 23,51 Milhões | **5,8x mais leve** |
-| **Tamanho em Disco** | **~15,3 MB** | ~89,7 MB | **83% menor** |
-| **Tempo Médio de Inferência** | **~84 ms** (GPU) | ~190 ms (GPU) | **Mais de 2x mais rápido** |
+| **Parâmetros** | **4,01 milhões** | 23,51 milhões | **Redução de 82,94%** |
+| **Tamanho dos pesos** | **15,3 MB** | 89,7 MB | **Redução de 74,4 MB** |
+| **Latência média de inferência** | **11,90 ms** | **8,64 ms** | EfficientNet-B0 3,26 ms mais lenta no benchmark |
 
 ---
 
-### 2. Validação Cruzada Estratificada (5-Fold Cross Validation)
+### 2. Validação cruzada estratificada em cinco dobras
 
-Treinamento em 5 partições independentes na GPU **NVIDIA GeForce RTX 5060**:
+A validação cruzada foi executada somente com os **125 pacientes de desenvolvimento** (treinamento e validação). Os **24 pacientes do teste independente foram excluídos de todas as dobras**. As métricas abaixo são em nível de imagem e os desvios são populacionais:
 
-* **Acurácia Média:** **95,85% ± 2,24%**
-* **Sensibilidade Média:** **94,31% ± 4,40%**
-* **Especificidade Média:** **98,08% ± 2,98%**
-* **Precisão Média:** **98,56% ± 2,17%**
-* **F1-Score Médio:** **0,9630 ± 0,0208**
-* **AUC-ROC Médio:** **0,9828 ± 0,0184**
+* **Acurácia média:** **96,92% ± 2,08 p.p.**
+* **Sensibilidade média:** **96,59% ± 2,60 p.p.**
+* **Especificidade média:** **97,45% ± 3,82 p.p.**
+* **Precisão média:** **98,28% ± 2,46 p.p.**
+* **F1-Score médio:** **0,9739 ± 0,0170**
+* **AUC-ROC média:** **0,9916 ± 0,0081**
+
+### 3. Benchmark de latência
+
+Benchmark controlado em NVIDIA GeForce RTX 5060, com lote de uma imagem 224x224, precisão FP16, 50 execuções de aquecimento, 300 repetições e sincronização CUDA. O tempo mede somente a inferência do modelo, sem pré-processamento, Grad-CAM ou codificação de imagem:
+
+* **EfficientNet-B0:** média de **11,90 ms**, mediana de 11,69 ms e percentil 95 de 13,12 ms.
+* **ResNet-50:** média de **8,64 ms**, mediana de 8,55 ms e percentil 95 de 9,17 ms.
+
+A vantagem computacional demonstrada pela EfficientNet-B0 é a compacidade do modelo. Ela não foi mais rápida que a ResNet-50 neste benchmark.
 
 ---
 
@@ -76,7 +85,10 @@ tcc-deeplearning-termico/
 │   │   ├── modelos.py                  # Arquiteturas (EfficientNet-B0 e ResNet-50)
 │   │   ├── metricas.py                 # Cálculo de matriz de confusão, F1, AUC
 │   │   ├── treinar.py                  # Pipeline de treino com AMP CUDA
-│   │   ├── validacao_cruzada.py        # Módulo de 5-Fold Cross Validation
+│   │   ├── validacao_cruzada.py        # Versão anterior, mantida apenas como histórico
+│   │   ├── validacao_cruzada_sem_teste.py # Validação cruzada oficial, sem pacientes do teste
+│   │   ├── benchmark_latencia.py       # Benchmark controlado de latência
+│   │   ├── relatorios_correcao_banca/  # Resultados sanitizados da revisão da banca
 │   │   ├── segmentador_roi.py          # Segmentação térmica de Região de Interesse
 │   │   ├── gradcam.py                  # Explicabilidade visual Grad-CAM
 │   │   └── relatorios/                 # Figuras em 300 DPI (ROC, Boxplots, Grad-CAM)
@@ -114,4 +126,4 @@ A aplicação abrirá automaticamente:
 
 ## ⚖️ Aviso Clínico (Medical Disclaimer)
 
-> Esta ferramenta computacional (CADe) não emite diagnóstico médico soberano e possui finalidade exclusiva de triagem e apoio à decisão de profissionais de saúde habilitados. A análise térmica deve ser correlacionada com a história clínica e exames complementares de imagem (como mamografia e ultrassonografia).
+> Esta ferramenta classifica padrões térmicos associados aos rótulos da base DMR-IR e não realiza diagnóstico clínico de câncer de mama. Seu uso é acadêmico e de apoio à análise computacional. Qualquer avaliação em saúde deve considerar história clínica, exame profissional e métodos diagnósticos consolidados.

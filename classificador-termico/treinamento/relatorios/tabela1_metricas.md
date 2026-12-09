@@ -1,13 +1,15 @@
-# Tabela 1: Comparativo Diagnóstico e Computacional dos Modelos no Conjunto de Teste
+# Tabela de desempenho no conjunto de teste independente
 
-| Métrica Clínica / Computacional | EfficientNet-B0 *(Modelo Proposto)* | ResNet-50 *(Baseline Comparativo)* | Diferença Absoluta | Impacto Clínico / Engenharia |
+| Métrica de classificação / computacional | EfficientNet-B0 | ResNet-50 | Diferença | Interpretação |
 | :--- | :---: | :---: | :---: | :--- |
-| **Acurácia Global** | **93.54%** | 90.62% | **+2.92%** | Maior taxa global de diagnósticos corretos. |
-| **Sensibilidade (Recall)** | **95.00%** | 92.86% | **+2.14%** | Menor probabilidade de falsos negativos (vital na triagem). |
-| **Especificidade** | **91.50%** | 87.50% | **+4.00%** | Redução significativa de alarmes falsos e biópsias desnecessárias. |
-| **Precisão** | **93.99%** | 91.23% | **+2.76%** | Alta confiabilidade quando a IA aponta alteração. |
-| **F1-Score** | **0.9449** | 0.9204 | **+0.0246** | Harmonia superior entre sensibilidade e precisão. |
-| **AUC-ROC** | **0.9865** | 0.9555 | **+0.0310** | Discriminação probabilística excelente em qualquer limiar. |
-| **Parâmetros Totais** | **4,01 Milhões** | 23,51 Milhões | **5,8x menor** | Rede muito mais leve contra overfitting. |
-| **Tamanho dos Pesos** | **~15,3 MB** | ~89,7 MB | **-82,9%** | Facilidade de embarque em servidores locais e hospitais. |
-| **Tempo Médio de Inferência** | **~85 ms** | ~115 ms | **26% mais rápida** | Resposta interativa instantânea para o corpo clínico. |
+| **Acurácia** | **93,54%** | 90,62% | **+2,92 p.p.** | Maior proporção de acertos nas imagens do teste |
+| **Sensibilidade** | **95,00%** | 92,86% | **+2,14 p.p.** | Menos imagens da classe positiva classificadas como saudáveis |
+| **Especificidade** | **91,50%** | 87,50% | **+4,00 p.p.** | Menos imagens saudáveis classificadas como alteradas |
+| **Precisão** | **93,99%** | 91,23% | **+2,76 p.p.** | Maior proporção de acertos entre as predições positivas |
+| **F1-Score** | **0,9449** | 0,9204 | **+0,0246** | Equilíbrio entre precisão e sensibilidade no teste |
+| **AUC-ROC** | **0,9865** | 0,9555 | **+0,0310** | Maior discriminação ao longo dos limiares avaliados |
+| **Parâmetros** | **4,01 milhões** | 23,51 milhões | **Redução de 82,94%** | Modelo substancialmente menor |
+| **Tamanho dos pesos** | **15,3 MB** | 89,7 MB | **Redução de 74,4 MB** | Menor armazenamento |
+| **Latência média de inferência** | **11,90 ms** | **8,64 ms** | EfficientNet-B0 3,26 ms mais lenta | Benchmark FP16, lote de uma imagem, RTX 5060 |
+
+As métricas de classificação foram calculadas em nível de imagem. A latência mede somente a inferência do modelo, sem pré-processamento, Grad-CAM ou codificação de imagem.
